@@ -2,10 +2,20 @@ package com.example.gym_app_frontend.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+// Lucía -  verde
+val LuciaPrincipal = Color(0xFF0B6438)
+val LuciaTarjeta = Color(0xFFBFE3C8)
+val LuciaOscuro = Color(0xFF121E17)
+val LuciaFondo = Color(0xFFEEFDF2)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+// Marta - azul
+val MartaPrincipal = Color(0xFF1E46B8)
+val MartaTarjeta = Color(0xFFA9C4FF)
+val MartaOscuro = Color(0xFF0E1A3A)
+val MartaFondo = Color(0xFFF2F6FF)
+
+// Hugo - naranja
+val HugoPrincipal = Color(0xFFB4500A)
+val HugoTarjeta = Color(0xFFFFC56B)
+val HugoOscuro = Color(0xFF2E1606)
+val HugoFondo = Color(0xFFFFF7EC)
