@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English -->
+<resources>
+    <!-- Welcome -->
+    <string name="welcome_title">Welcome to Appgym</string>
+    <string name="welcome_subtitle">Your coach prepares a plan for you every week and adapts it with you.</string>
+    <string name="action_create_account">Create account</string>
+    <string name="action_have_account">I already have an account</string>
+
+    <!-- Form fields -->
+    <string name="field_name">Name</string>
+    <string name="field_email">Email</string>
+    <string name="field_password">Password</string>
+
+    <!-- Login -->
+    <string name="login_title">Log in</string>
+    <string name="action_login">Log in</string>
+    <string name="login_no_account">Don\'t have an account? Create one</string>
+
+    <!-- Sign up -->
+    <string name="signup_title">Create your account</string>
+    <string name="signup_have_account">Already have an account? Log in</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Hi, %1$s! Your plan for today will go here.</string>
+    <!-- Home: plan card and actions -->
+    <string name="home_plan_tag">Today\'s plan · %1$s</string>
+    <string name="action_customize">Customize</string>
+    <string name="action_view_plan">View plan</string>
+    <string name="action_start">Start</string>
+    <string name="home_action_train_title">Go to workout</string>
+    <string name="home_action_train_subtitle">List with photos or step by step</string>
+    <string name="home_action_talk_title">Talk to %1$s</string>
+    <string name="home_action_talk_subtitle">Change it with a couple of instructions</string>
+
+    <!-- Coach styles -->
+    <string name="coach_style_lucia">Relaxed</string>
+    <string name="coach_style_hugo">Intermediate</string>
+    <string name="coach_style_marta">Strength</string>
+</resources>

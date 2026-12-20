@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Català -->
+<resources>
+    <!-- Welcome -->
+    <string name="welcome_title">Benvinguda a Appgym</string>
+    <string name="welcome_subtitle">El teu coach et prepara un pla cada setmana i l\'adapta amb tu.</string>
+    <string name="action_create_account">Crear compte</string>
+    <string name="action_have_account">Ja tinc compte</string>
+
+    <!-- Form fields -->
+    <string name="field_name">Nom</string>
+    <string name="field_email">Correu electrònic</string>
+    <string name="field_password">Contrasenya</string>
+
+    <!-- Login -->
+    <string name="login_title">Inicia la sessió</string>
+    <string name="action_login">Entra</string>
+    <string name="login_no_account">No tens compte? Crea\'l aquí</string>
+
+    <!-- Sign up -->
+    <string name="signup_title">Crea el teu compte</string>
+    <string name="signup_have_account">Ja tens compte? Inicia la sessió</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Hola, %1$s! Aquí hi haurà el teu pla d\'avui.</string>
+    <!-- Home: plan card and actions -->
+    <string name="home_plan_tag">El teu pla d\'avui · %1$s</string>
+    <string name="action_customize">Personalitzar</string>
+    <string name="action_view_plan">Veure el pla</string>
+    <string name="action_start">Començar</string>
+    <string name="home_action_train_title">Anar a l\'entrenament</string>
+    <string name="home_action_train_subtitle">Llista amb fotos o pas a pas</string>
+    <string name="home_action_talk_title">Parlar amb %1$s</string>
+    <string name="home_action_talk_subtitle">Canvia-ho amb un parell d\'indicacions</string>
+
+    <!-- Coach styles -->
+    <string name="coach_style_lucia">Relaxat</string>
+    <string name="coach_style_hugo">Intermedi</string>
+    <string name="coach_style_marta">Força</string>
+</resources>

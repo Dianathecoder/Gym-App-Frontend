@@ -6,26 +6,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import com.example.gym_app_frontend.Coach
 
-// Misma receta para los tres coaches: solo cambian los colores.
-private fun esquema(principal: Color, tarjeta: Color, oscuro: Color, fondo: Color) =
+// Same recipe for the three coaches: only the colors change.
+private fun coachColorScheme(primary: Color, container: Color, dark: Color, background: Color) =
     lightColorScheme(
-        primary = principal, onPrimary = Color.White,
-        primaryContainer = tarjeta, onPrimaryContainer = oscuro,
-        secondary = oscuro, onSecondary = Color.White,
-        background = fondo, onBackground = oscuro,
-        surface = fondo, onSurface = oscuro,
+        primary = primary, onPrimary = Color.White,
+        primaryContainer = container, onPrimaryContainer = dark,
+        secondary = dark, onSecondary = Color.White,
+        background = background, onBackground = dark,
+        surface = background, onSurface = dark,
     )
 
-private fun coloresDe(coach: Coach) = when (coach) {
-    Coach.LUCIA -> esquema(LuciaPrincipal, LuciaTarjeta, LuciaOscuro, LuciaFondo)
-    Coach.MARTA -> esquema(MartaPrincipal, MartaTarjeta, MartaOscuro, MartaFondo)
-    Coach.HUGO -> esquema(HugoPrincipal, HugoTarjeta, HugoOscuro, HugoFondo)
+private fun colorsFor(coach: Coach) = when (coach) {
+    Coach.LUCIA -> coachColorScheme(LuciaPrimary, LuciaContainer, LuciaDark, LuciaBackground)
+    Coach.MARTA -> coachColorScheme(MartaPrimary, MartaContainer, MartaDark, MartaBackground)
+    Coach.HUGO -> coachColorScheme(HugoPrimary, HugoContainer, HugoDark, HugoBackground)
 }
 
 @Composable
-fun Gym_App_FrontendTheme(
+fun AppgymTheme(
     coach: Coach = Coach.LUCIA,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
-    MaterialTheme(colorScheme = coloresDe(coach), typography = Typography, content = content)
+    MaterialTheme(colorScheme = colorsFor(coach), typography = Typography, content = content)
 }
