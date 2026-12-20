@@ -1,6 +1,5 @@
 package com.example.gym_app_frontend.ui.components
 
-
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -26,44 +25,44 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 
 /**
- * Tarjeta de "¿Qué quieres hacer?". Con [destacada] se pinta con el color del coach
- * (como "Ir al entrenamiento"); si no, es blanca con borde.
+ * Card from "¿Qué quieres hacer?". When [highlighted] it uses the coach color
+ * (like "Ir al entrenamiento"); otherwise it's white with a border.
  */
 @Composable
-fun TarjetaAccion(
-    titulo: String,
-    subtitulo: String,
-    icono: ImageVector,
+fun ActionCard(
+    title: String,
+    subtitle: String,
+    icon: ImageVector,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    destacada: Boolean = false,
+    highlighted: Boolean = false,
 ) {
-    val colores = MaterialTheme.colorScheme
-    val forma = RoundedCornerShape(16.dp)
-    val fondo = if (destacada) colores.primary else Color.White
-    val texto = if (destacada) colores.onPrimary else colores.onSurface
-    val fondoIcono = if (destacada) colores.onPrimary.copy(alpha = 0.2f) else colores.primaryContainer
+    val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(16.dp)
+    val containerColor = if (highlighted) colors.primary else Color.White
+    val contentColor = if (highlighted) colors.onPrimary else colors.onSurface
+    val iconBackground = if (highlighted) colors.onPrimary.copy(alpha = 0.2f) else colors.primaryContainer
 
     Surface(
         modifier = modifier
             .heightIn(min = 48.dp)
-            .clip(forma)
+            .clip(shape)
             .clickable(onClick = onClick),
-        shape = forma,
-        color = fondo,
-        contentColor = texto,
-        border = if (destacada) null else BorderStroke(1.dp, colores.primaryContainer),
+        shape = shape,
+        color = containerColor,
+        contentColor = contentColor,
+        border = if (highlighted) null else BorderStroke(1.dp, colors.primaryContainer),
     ) {
         Column(Modifier.padding(14.dp)) {
             Box(
-                modifier = Modifier.size(32.dp).background(fondoIcono, CircleShape),
+                modifier = Modifier.size(32.dp).background(iconBackground, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(icono, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
             }
             Spacer(Modifier.height(8.dp))
-            Text(titulo, style = MaterialTheme.typography.titleMedium)
-            Text(subtitulo, style = MaterialTheme.typography.bodyMedium, color = texto.copy(alpha = 0.75f))
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = contentColor.copy(alpha = 0.75f))
         }
     }
 }

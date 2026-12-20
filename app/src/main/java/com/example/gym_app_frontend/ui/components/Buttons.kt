@@ -1,6 +1,5 @@
 package com.example.gym_app_frontend.ui.components
 
-
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.heightIn
@@ -18,48 +17,48 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 
-/** Botón con el color del coach. Para la acción más importante de la pantalla. */
+/** Button in the coach color. For the most important action on the screen. */
 @Composable
-fun BotonPrincipal(texto: String, onClick: () -> Unit, modifier: Modifier = Modifier, icono: ImageVector? = null) =
-    BotonBase(texto, onClick, modifier, icono, MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.onPrimary)
+fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null) =
+    BaseButton(text, onClick, modifier, icon, MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.onPrimary)
 
-/** Botón oscuro, como "Ver plan". */
+/** Dark button, like "Ver plan". */
 @Composable
-fun BotonOscuro(texto: String, onClick: () -> Unit, modifier: Modifier = Modifier, icono: ImageVector? = null) =
-    BotonBase(texto, onClick, modifier, icono, MaterialTheme.colorScheme.secondary, MaterialTheme.colorScheme.onSecondary)
+fun DarkButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null) =
+    BaseButton(text, onClick, modifier, icon, MaterialTheme.colorScheme.secondary, MaterialTheme.colorScheme.onSecondary)
 
-/** Botón blanco con borde, como "Personalizar". */
+/** White button with a border, like "Personalizar". */
 @Composable
-fun BotonClaro(texto: String, onClick: () -> Unit, modifier: Modifier = Modifier, icono: ImageVector? = null) =
-    BotonBase(
-        texto, onClick, modifier, icono,
-        fondo = Color.White,
-        contenido = MaterialTheme.colorScheme.secondary,
-        borde = BorderStroke(1.dp, MaterialTheme.colorScheme.primaryContainer),
+fun LightButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null) =
+    BaseButton(
+        text, onClick, modifier, icon,
+        containerColor = Color.White,
+        contentColor = MaterialTheme.colorScheme.secondary,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primaryContainer),
     )
 
-// Los tres botones comparten forma y tamaño: solo cambian los colores.
+// The three buttons share shape and size: only the colors change.
 @Composable
-private fun BotonBase(
-    texto: String,
+private fun BaseButton(
+    text: String,
     onClick: () -> Unit,
     modifier: Modifier,
-    icono: ImageVector?,
-    fondo: Color,
-    contenido: Color,
-    borde: BorderStroke? = null,
+    icon: ImageVector?,
+    containerColor: Color,
+    contentColor: Color,
+    border: BorderStroke? = null,
 ) {
     Button(
         onClick = onClick,
-        modifier = modifier.heightIn(min = 48.dp), // mínimo de accesibilidad
+        modifier = modifier.heightIn(min = 48.dp), // accessibility minimum
         shape = CircleShape,
-        border = borde,
-        colors = ButtonDefaults.buttonColors(containerColor = fondo, contentColor = contenido),
+        border = border,
+        colors = ButtonDefaults.buttonColors(containerColor = containerColor, contentColor = contentColor),
     ) {
-        if (icono != null) {
-            Icon(icono, contentDescription = null, modifier = Modifier.size(18.dp))
+        if (icon != null) {
+            Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
         }
-        Text(texto, style = MaterialTheme.typography.titleMedium)
+        Text(text, style = MaterialTheme.typography.titleMedium)
     }
 }
